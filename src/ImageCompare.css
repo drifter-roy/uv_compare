@@ -1,0 +1,36 @@
+.compare {
+  /* Width/height ratio of the photos. Set from the loaded image in ImageCompare.tsx. */
+  --ratio: 1.5;
+
+  position: relative;
+  /* Largest size that fits: at most 1000px wide, the page width, and the window height. */
+  width: min(100%, 1000px, (100vh - 4rem) * var(--ratio));
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+  cursor: ew-resize;
+  /* Let touch drags move the divider instead of scrolling the page. */
+  touch-action: none;
+  user-select: none;
+}
+
+/* Both photos fill the frame exactly, so they line up pixel for pixel. */
+.compare__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.compare__divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: #fff;
+  box-shadow: 0 0 6px rgb(0 0 0 / 0.6);
+  pointer-events: none;
+}
