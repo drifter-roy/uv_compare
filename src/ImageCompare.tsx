@@ -16,8 +16,8 @@ export function ImageCompare({ leftSrc, rightSrc, leftAlt, rightAlt }: ImageComp
   const [ratio, setRatio] = useState(1.5)
 
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
-    const rect = event.currentTarget.getBoundingClientRect()
-    const percent = ((event.clientX - rect.left) / rect.width) * 100
+    const stageRect = event.currentTarget.getBoundingClientRect()
+    const percent = ((event.clientX - stageRect.left) / stageRect.width) * 100
     setPosition(Math.min(100, Math.max(0, percent)))
   }
 

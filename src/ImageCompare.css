@@ -6,8 +6,6 @@
   /* Largest size that fits: at most 1000px wide, the page width, and the window height. */
   width: min(100%, 1000px, (100vh - 4rem) * var(--ratio));
   aspect-ratio: var(--ratio);
-  overflow: hidden;
-  border-radius: 8px;
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
   cursor: ew-resize;
   /* Let touch drags move the divider instead of scrolling the page. */
