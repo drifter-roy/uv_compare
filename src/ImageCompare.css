@@ -3,8 +3,9 @@
   --ratio: 1.5;
 
   position: relative;
-  /* Largest size that fits: at most 1000px wide, the page width, and the window height. */
-  width: min(100%, 1000px, (100vh - 4rem) * var(--ratio));
+  /* Largest size that fits: at most 1000px wide, the parent's width, and the parent's height.
+     `cqh` is 1% of the height of the nearest ancestor with `container-type` (.stage__viewer). */
+  width: min(100%, 1000px, 100cqh * var(--ratio));
   aspect-ratio: var(--ratio);
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
   cursor: ew-resize;
