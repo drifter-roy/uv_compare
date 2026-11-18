@@ -1,0 +1,81 @@
+/* The whole bar: ‹ [thumbnails] › */
+.pair-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/* Previous / next buttons. In rem, because they hold text (‹ ›) that should grow with the font size. */
+.pair-nav__arrow {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgb(0 0 0 / 0.2);
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pair-nav__arrow:hover {
+  background: #e6e6e6;
+}
+
+.pair-nav__arrow:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* The thumbnail strip. In px, because it holds only images of a fixed size. */
+.pair-nav__thumbs {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  /* Room for the focus outline, which would otherwise be cut off by the scroll area. */
+  padding: 4px;
+  list-style: none;
+  /* Scroll sideways when there are more thumbnails than fit. */
+  overflow-x: auto;
+}
+
+.pair-nav__item {
+  flex: none;
+}
+
+.pair-nav__thumb {
+  display: block;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.15s, border-color 0.15s;
+}
+
+.pair-nav__thumb:hover {
+  opacity: 1;
+}
+
+.pair-nav__thumb[aria-current='true'] {
+  opacity: 1;
+  border-color: #222;
+}
+
+.pair-nav__thumb:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.pair-nav__image {
+  display: block;
+  width: 96px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 4px;
+}
