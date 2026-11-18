@@ -27,6 +27,7 @@ export function PairNav({ pairs, activeIndex, onSelect }: PairNavProps) {
         aria-label="Previous pair"
         onClick={() => onSelect(wrapIndex(activeIndex, -1, pairs.length))}
       >
+        {/* U+2039 SINGLE LEFT-POINTING ANGLE QUOTATION MARK (‹), not a less-than sign (<) or part of a tag */}
         ‹
       </button>
 
@@ -56,6 +57,7 @@ export function PairNav({ pairs, activeIndex, onSelect }: PairNavProps) {
         aria-label="Next pair"
         onClick={() => onSelect(wrapIndex(activeIndex, 1, pairs.length))}
       >
+        {/* U+203A SINGLE RIGHT-POINTING ANGLE QUOTATION MARK (›), not a greater-than sign (>) or part of a tag */}
         ›
       </button>
     </nav>
