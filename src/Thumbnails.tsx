@@ -18,7 +18,7 @@ export function Thumbnails({ pairs, activeIndex, onSelect }: ThumbnailsProps) {
   }, [activeIndex])
 
   return (
-    <ul className="thumbs">
+    <ol className="thumbs">
       {pairs.map((pair, index) => {
         const isActive = index === activeIndex
         return (
@@ -36,6 +36,6 @@ export function Thumbnails({ pairs, activeIndex, onSelect }: ThumbnailsProps) {
           </li>
         )
       })}
-    </ul>
+    </ol>
   )
 }
