@@ -3,23 +3,29 @@ import type { CSSProperties, PointerEvent, SyntheticEvent } from 'react'
 import './ImageCompare.css'
 
 type ImageCompareProps = {
-  /** Natural-light photo, shown left of the divider. */
+  /** Natural-light photo: shown left of the divider, or above it for portrait photos. */
   naturalSrc: string
-  /** UV photo, shown right of the divider. */
+  /** UV photo: shown right of the divider, or below it for portrait photos. */
   uvSrc: string
   naturalAlt: string
   uvAlt: string
 }
 
 export function ImageCompare({ naturalSrc, uvSrc, naturalAlt, uvAlt }: ImageCompareProps) {
-  // Position of the divider, as a percentage of the image width (0 = far left, 100 = far right).
+  // Position of the divider, as a percentage along the frame:
+  // 0 = far left (or top), 100 = far right (or bottom).
   const [position, setPosition] = useState(50)
   // Width / height of the photos, read from the image once it loads (1.5 until then).
   const [ratio, setRatio] = useState(1.5)
 
+  // Portrait photos (taller than wide) get a horizontal divider. Square and landscape get a vertical one.
+  const isPortrait = ratio < 1
+
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
-    const stageRect = event.currentTarget.getBoundingClientRect()
-    const percent = ((event.clientX - stageRect.left) / stageRect.width) * 100
+    const rect = event.currentTarget.getBoundingClientRect()
+    const percent = isPortrait
+      ? ((event.clientY - rect.top) / rect.height) * 100
+      : ((event.clientX - rect.left) / rect.width) * 100
     setPosition(Math.min(100, Math.max(0, percent)))
   }
 
@@ -28,9 +34,14 @@ export function ImageCompare({ naturalSrc, uvSrc, naturalAlt, uvAlt }: ImageComp
     setRatio(naturalWidth / naturalHeight)
   }
 
+  // inset(top right bottom left): cut the top photo off at the divider, from the right or from the bottom.
+  const clipPath = isPortrait
+    ? `inset(0 0 ${100 - position}% 0)`
+    : `inset(0 ${100 - position}% 0 0)`
+
   return (
     <div
-      className="compare"
+      className={isPortrait ? 'compare compare--portrait' : 'compare compare--landscape'}
       onPointerMove={handlePointerMove}
       style={{ '--ratio': ratio } as CSSProperties}
     >
@@ -43,16 +54,23 @@ export function ImageCompare({ naturalSrc, uvSrc, naturalAlt, uvAlt }: ImageComp
         onLoad={handleLoad}
       />
 
-      {/* Top layer: the natural-light photo, clipped so only the part left of the divider is visible. */}
+      {/* Top layer: the natural-light photo, clipped so only the part before the divider is visible. */}
       <img
         className="compare__image"
         src={naturalSrc}
         alt={naturalAlt}
         draggable={false}
-        style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
+        style={{ clipPath }}
       />
 
-      <div className="compare__divider" style={{ left: `${position}%` }} />
+      <div
+        className={
+          isPortrait
+            ? 'compare__divider compare__divider--portrait'
+            : 'compare__divider compare__divider--landscape'
+        }
+        style={isPortrait ? { top: `${position}%` } : { left: `${position}%` }}
+      />
     </div>
   )
 }

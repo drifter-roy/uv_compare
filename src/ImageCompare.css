@@ -8,10 +8,19 @@
   width: min(100%, 1000px, 100cqh * var(--ratio));
   aspect-ratio: var(--ratio);
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
-  cursor: ew-resize;
   /* Let touch drags move the divider instead of scrolling the page. */
   touch-action: none;
   user-select: none;
+}
+
+/* Landscape and square photos: the pointer moves the line left and right. */
+.compare--landscape {
+  cursor: ew-resize;
+}
+
+/* Portrait photos: the pointer moves the line up and down. */
+.compare--portrait {
+  cursor: ns-resize;
 }
 
 /* Both photos fill the frame exactly, so they line up pixel for pixel. */
@@ -23,13 +32,26 @@
   object-fit: cover;
 }
 
+/* Shared by both directions of the line. */
 .compare__divider {
   position: absolute;
+  background: #fff;
+  box-shadow: 0 0 6px rgb(0 0 0 / 0.6);
+  pointer-events: none;
+}
+
+/* Landscape and square photos: vertical line, full height, positioned with `left` from ImageCompare.tsx. */
+.compare__divider--landscape {
   top: 0;
   bottom: 0;
   width: 2px;
   transform: translateX(-50%);
-  background: #fff;
-  box-shadow: 0 0 6px rgb(0 0 0 / 0.6);
-  pointer-events: none;
+}
+
+/* Portrait photos: horizontal line, full width, positioned with `top` from ImageCompare.tsx. */
+.compare__divider--portrait {
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform: translateY(-50%);
 }

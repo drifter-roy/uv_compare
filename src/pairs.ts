@@ -1,9 +1,9 @@
 export type ImagePair = {
   id: string
   title: string
-  /** Natural-light photo: left of the divider, and used as the thumbnail. */
+  /** Natural-light photo: left of the divider (above it for portrait photos), and used as the thumbnail. */
   natural: string
-  /** UV photo: right of the divider. */
+  /** UV photo: right of the divider (below it for portrait photos). */
   uv: string
 }
 
