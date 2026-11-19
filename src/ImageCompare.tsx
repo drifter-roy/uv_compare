@@ -3,13 +3,15 @@ import type { CSSProperties, PointerEvent, SyntheticEvent } from 'react'
 import './ImageCompare.css'
 
 type ImageCompareProps = {
-  leftSrc: string
-  rightSrc: string
-  leftAlt: string
-  rightAlt: string
+  /** Natural-light photo, shown left of the divider. */
+  naturalSrc: string
+  /** UV photo, shown right of the divider. */
+  uvSrc: string
+  naturalAlt: string
+  uvAlt: string
 }
 
-export function ImageCompare({ leftSrc, rightSrc, leftAlt, rightAlt }: ImageCompareProps) {
+export function ImageCompare({ naturalSrc, uvSrc, naturalAlt, uvAlt }: ImageCompareProps) {
   // Position of the divider, as a percentage of the image width (0 = far left, 100 = far right).
   const [position, setPosition] = useState(50)
   // Width / height of the photos, read from the image once it loads (1.5 until then).
@@ -32,20 +34,20 @@ export function ImageCompare({ leftSrc, rightSrc, leftAlt, rightAlt }: ImageComp
       onPointerMove={handlePointerMove}
       style={{ '--ratio': ratio } as CSSProperties}
     >
-      {/* Bottom layer: the right image, shown in full. */}
+      {/* Bottom layer: the UV photo, shown in full. */}
       <img
         className="compare__image"
-        src={rightSrc}
-        alt={rightAlt}
+        src={uvSrc}
+        alt={uvAlt}
         draggable={false}
         onLoad={handleLoad}
       />
 
-      {/* Top layer: the left image, clipped so only the part left of the divider is visible. */}
+      {/* Top layer: the natural-light photo, clipped so only the part left of the divider is visible. */}
       <img
         className="compare__image"
-        src={leftSrc}
-        alt={leftAlt}
+        src={naturalSrc}
+        alt={naturalAlt}
         draggable={false}
         style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
       />

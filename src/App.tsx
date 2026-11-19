@@ -25,10 +25,10 @@ function App() {
     <main className="stage">
       <div className="stage__viewer">
         <ImageCompare
-          leftSrc={pair.left}
-          rightSrc={pair.right}
-          leftAlt={`${pair.title}, left photo`}
-          rightAlt={`${pair.title}, right photo`}
+          naturalSrc={pair.natural}
+          uvSrc={pair.uv}
+          naturalAlt={`${pair.title} under natural light`}
+          uvAlt={`${pair.title} under UV light`}
         />
       </div>
 

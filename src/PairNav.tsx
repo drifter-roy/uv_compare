@@ -44,7 +44,7 @@ export function PairNav({ pairs, activeIndex, onSelect }: PairNavProps) {
                 aria-current={isActive ? 'true' : undefined}
                 onClick={() => onSelect(index)}
               >
-                <img className="pair-nav__image" src={pair.left} alt="" draggable={false} />
+                <img className="pair-nav__image" src={pair.natural} alt="" draggable={false} />
               </button>
             </li>
           )
