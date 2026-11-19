@@ -72,10 +72,12 @@
   outline-offset: 2px;
 }
 
+/* A square frame for every thumbnail. The whole photo is scaled to fit inside it, whatever its shape:
+   landscape photos get empty bands above and below, portrait photos on the left and right. */
 .pair-nav__image {
   display: block;
-  width: 96px;
-  height: 64px;
-  object-fit: cover;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
   border-radius: 4px;
 }
