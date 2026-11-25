@@ -55,7 +55,9 @@
   background: none;
   cursor: pointer;
   opacity: 0.6;
-  transition: opacity 0.15s, border-color 0.15s;
+  transition:
+    opacity 0.15s,
+    border-color 0.15s;
 }
 
 .pair-nav__thumb:hover {
