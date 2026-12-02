@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { ImageCompare } from './ImageCompare.tsx'
 import { PairNav } from './PairNav.tsx'
-import { PAIRS } from './pairs.ts'
+import { PAIRS, imageUrl, pairLabel } from './pairs.ts'
 import { wrapIndex } from './wrapIndex.ts'
 import './App.css'
 
 function App() {
   const [activeIndex, setActiveIndex] = useState(0)
   const pair = PAIRS[activeIndex]
+  const label = pairLabel(pair, activeIndex)
 
   // Left/right arrow keys step through the pairs, anywhere on the page.
   useEffect(() => {
@@ -25,10 +26,10 @@ function App() {
     <main className="stage">
       <div className="stage__viewer">
         <ImageCompare
-          naturalSrc={pair.natural}
-          uvSrc={pair.uv}
-          naturalAlt={`${pair.title} under natural light`}
-          uvAlt={`${pair.title} under UV light`}
+          naturalSrc={imageUrl(pair.natural)}
+          uvSrc={imageUrl(pair.uv)}
+          naturalAlt={`${label} under natural light`}
+          uvAlt={`${label} under UV light`}
         />
       </div>
 

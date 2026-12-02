@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { imageUrl, pairLabel } from './pairs.ts'
 import type { ImagePair } from './pairs.ts'
 import { wrapIndex } from './wrapIndex.ts'
 import './PairNav.css'
@@ -35,16 +36,21 @@ export function PairNav({ pairs, activeIndex, onSelect }: PairNavProps) {
         {pairs.map((pair, index) => {
           const isActive = index === activeIndex
           return (
-            <li key={pair.id} className="pair-nav__item">
+            <li key={pair.uv} className="pair-nav__item">
               <button
                 type="button"
                 ref={isActive ? activeRef : undefined}
                 className="pair-nav__thumb"
-                aria-label={`Show ${pair.title}`}
+                aria-label={`Show ${pairLabel(pair, index)}`}
                 aria-current={isActive ? 'true' : undefined}
                 onClick={() => onSelect(index)}
               >
-                <img className="pair-nav__image" src={pair.natural} alt="" draggable={false} />
+                <img
+                  className="pair-nav__image"
+                  src={imageUrl(pair.natural)}
+                  alt=""
+                  draggable={false}
+                />
               </button>
             </li>
           )
