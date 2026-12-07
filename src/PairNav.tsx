@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { imageUrl, pairLabel } from './pairs.ts'
+import { pairLabel, thumbnailUrl } from './pairs.ts'
 import type { ImagePair } from './pairs.ts'
 import { wrapIndex } from './wrapIndex.ts'
 import './PairNav.css'
@@ -47,7 +47,7 @@ export function PairNav({ pairs, activeIndex, onSelect }: PairNavProps) {
               >
                 <img
                   className="pair-nav__image"
-                  src={imageUrl(pair.natural)}
+                  src={thumbnailUrl(pair)}
                   alt=""
                   draggable={false}
                 />
