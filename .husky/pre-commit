@@ -1,1 +1,2 @@
 lint-staged
+node scripts/check-pairs.ts --staged
