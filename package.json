@@ -29,6 +29,6 @@
     "vite": "^8.3.6"
   },
   "lint-staged": {
-    "*": "prettier --check --ignore-unknown"
+    "*": "scripts/prettier-diff.sh"
   }
 }
