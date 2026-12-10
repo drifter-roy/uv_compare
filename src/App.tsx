@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { ImageCompare } from './ImageCompare.tsx'
 import { PairNav } from './PairNav.tsx'
-import { PAIRS, imageUrl, pairLabel } from './pairs.ts'
+import { imageUrl } from './imageUrls.ts'
+import { PAIRS, pairLabel } from './pairs.ts'
 import { wrapIndex } from './wrapIndex.ts'
 import './App.css'
 

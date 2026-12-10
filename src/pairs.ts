@@ -31,16 +31,6 @@ export function pairLabel(pair: ImagePair, index: number) {
   return pair.description || `Pair ${index + 1}`
 }
 
-/** URL of an image in public/images. */
-export function imageUrl(file: string) {
-  return `/images/${file}`
-}
-
-/** URL of a pair's thumbnail: its own thumbnail if it has one, or else its natural-light photo. */
-export function thumbnailUrl(pair: ImagePair) {
-  return pair.thumbnail ? `/images/thumbnails/${pair.thumbnail}` : imageUrl(pair.natural)
-}
-
 // Every image in public/images and public/images/thumbnails must be used by exactly one pair.
 // Check with: node scripts/check-pairs.ts && node scripts/check-thumbnails.ts
 export const PAIRS: ImagePair[] = [

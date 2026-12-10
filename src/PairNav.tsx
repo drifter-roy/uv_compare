@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { pairLabel, thumbnailUrl } from './pairs.ts'
+import { thumbnailUrl } from './imageUrls.ts'
+import { pairLabel } from './pairs.ts'
 import type { ImagePair } from './pairs.ts'
 import { wrapIndex } from './wrapIndex.ts'
 import './PairNav.css'
