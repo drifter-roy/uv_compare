@@ -1,30 +1,27 @@
-import { useEffect, useState } from 'react'
+import { useRef, useState } from 'react'
 import { ImageCompare } from './ImageCompare.tsx'
 import { PairNav } from './PairNav.tsx'
 import { imageUrl } from './imageUrls.ts'
 import { PAIRS, pairLabel } from './pairs.ts'
-import { wrapIndex } from './wrapIndex.ts'
 import './App.css'
 
-function App() {
+type AppProps = {
+  /** id of the app's root element, so the page can find it, e.g. to focus it. Optional. */
+  id?: string
+}
+
+function App({ id }: AppProps) {
   const [activeIndex, setActiveIndex] = useState(0)
   const pair = PAIRS[activeIndex]
   const label = pairLabel(pair, activeIndex)
-
-  // Left/right arrow keys step through the pairs, anywhere on the page.
-  useEffect(() => {
-    function handleKeyDown(event: KeyboardEvent) {
-      // Leave shortcuts like Cmd+← (browser back) alone.
-      if (event.metaKey || event.ctrlKey || event.altKey) return
-      if (event.key === 'ArrowLeft') setActiveIndex((i) => wrapIndex(i, -1, PAIRS.length))
-      if (event.key === 'ArrowRight') setActiveIndex((i) => wrapIndex(i, 1, PAIRS.length))
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [])
+  // The app's root element. PairNav listens to arrow keys on it.
+  const appRef = useRef<HTMLElement>(null)
 
   return (
-    <main className="stage">
+    // tabIndex -1: clicking anywhere in the app focuses it (or the button clicked), so keyboard
+    // shortcuts only apply to this app, not to others on the same page. -1 rather than 0 keeps
+    // the whole app out of the Tab order; its buttons are reached with Tab as before.
+    <main id={id} ref={appRef} className="stage" tabIndex={-1}>
       <div className="stage__viewer">
         <ImageCompare
           naturalSrc={imageUrl(pair.natural)}
@@ -34,7 +31,12 @@ function App() {
         />
       </div>
 
-      <PairNav pairs={PAIRS} activeIndex={activeIndex} onSelect={setActiveIndex} />
+      <PairNav
+        pairs={PAIRS}
+        activeIndex={activeIndex}
+        onSelect={setActiveIndex}
+        keyboardTarget={appRef}
+      />
     </main>
   )
 }

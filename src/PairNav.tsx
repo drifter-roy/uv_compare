@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import type { RefObject } from 'react'
 import { thumbnailUrl } from './imageUrls.ts'
 import { pairLabel } from './pairs.ts'
 import type { ImagePair } from './pairs.ts'
@@ -9,12 +10,32 @@ type PairNavProps = {
   pairs: ImagePair[]
   activeIndex: number
   onSelect: (index: number) => void
+  /**
+   * Element whose arrow keys step through the pairs: the left/right keys work while it, or
+   * anything inside it, has the focus. Usually the app's root, made focusable with tabIndex -1.
+   */
+  keyboardTarget: RefObject<HTMLElement | null>
 }
 
 /** Previous/next buttons around a scrollable strip of thumbnails, one per pair. */
-export function PairNav({ pairs, activeIndex, onSelect }: PairNavProps) {
+export function PairNav({ pairs, activeIndex, onSelect, keyboardTarget }: PairNavProps) {
   // Points at the thumbnail of the selected pair, so it can be scrolled into view.
   const activeRef = useRef<HTMLButtonElement>(null)
+
+  // Left/right arrow keys step through the pairs. Key presses only reach keyboardTarget while
+  // the focus is inside it, so other apps on the same page keep their arrow keys.
+  useEffect(() => {
+    const target = keyboardTarget.current
+    if (!target) return
+    function handleKeyDown(event: KeyboardEvent) {
+      // Leave shortcuts like Cmd+← (browser back) alone.
+      if (event.metaKey || event.ctrlKey || event.altKey) return
+      if (event.key === 'ArrowLeft') onSelect(wrapIndex(activeIndex, -1, pairs.length))
+      if (event.key === 'ArrowRight') onSelect(wrapIndex(activeIndex, 1, pairs.length))
+    }
+    target.addEventListener('keydown', handleKeyDown)
+    return () => target.removeEventListener('keydown', handleKeyDown)
+  }, [keyboardTarget, activeIndex, pairs.length, onSelect])
 
   // When the selection changes (e.g. with the arrow keys), make sure its thumbnail is visible.
   useEffect(() => {
