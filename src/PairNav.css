@@ -78,8 +78,9 @@
    landscape photos get empty bands above and below, portrait photos on the left and right. */
 .pair-nav__image {
   display: block;
-  width: 80px;
-  height: 80px;
+  /* --thumb-size is set on .stage (App.css), which also uses it for the photos' smallest size. */
+  width: var(--thumb-size);
+  height: var(--thumb-size);
   object-fit: contain;
   border-radius: 4px;
 }

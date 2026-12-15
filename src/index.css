@@ -7,3 +7,10 @@
 body {
   margin: 0;
 }
+
+/* The page: exactly one window tall, the banner at the top and the app filling the rest. */
+#root {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}

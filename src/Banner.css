@@ -1,0 +1,128 @@
+/* The bar: about a tenth of the window's height, above the app. */
+.banner {
+  /* For the description, which is placed just below the bar. */
+  position: relative;
+  /* Keeps the open description above the app. */
+  z-index: 1;
+  flex: none;
+  /* The bar's height, also used to keep the open description within the window. */
+  --bar-height: 10dvh;
+  height: var(--bar-height);
+  background: #fff;
+  color: #222;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.15);
+}
+
+/* The <details>: fills the bar, so its <summary> can too. */
+.banner__details {
+  height: 100%;
+}
+
+/* The <summary> fills the bar: the title with the tick below it, centred. */
+.banner__bar {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8dvh;
+  /* No disclosure triangle: the tick replaces it. display: flex already removes it in most
+     browsers; list-style is for the rest. */
+  list-style: none;
+  cursor: pointer;
+}
+
+/* Safari draws the triangle with its own pseudo-element. */
+.banner__bar::-webkit-details-marker {
+  display: none;
+}
+
+.banner__bar:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: -4px;
+}
+
+/* In dvh, like the bar, so the title keeps its size relative to it. Its own font, unlike the rest
+   of the page (system-ui): Helvetica on Apple devices, Arial on Windows, or else the browser's
+   default sans-serif font. */
+.banner__title {
+  font-size: 4dvh;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* A downward tick: the right and bottom borders of a small square, turned 45°. */
+.banner__tick {
+  width: 1dvh;
+  height: 1dvh;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: rotate(45deg);
+  transition: transform 0.25s;
+}
+
+/* Everything in the <details> after the <summary>. Closed, the browser hides it right away,
+   which would cut the sliding-closed animation short; this keeps it shown until the animation
+   ends. (content-visibility is how browsers hide it; allow-discrete lets it be delayed.) */
+.banner__details::details-content {
+  transition: content-visibility 0.25s allow-discrete;
+}
+
+/* Below the bar, over the app. A grid with one row, which holds .banner__description-inner:
+   - closed, the row is 0fr, so it has no height;
+   - open, the row is 1fr, as tall as the paragraph.
+   Browsers can animate between 0fr and 1fr, but not between height: 0 and height: auto, which is
+   why the description slides open this way. Hiding it from screen readers when closed is done
+   by the <details>. */
+.banner__description {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  /* One row, 0fr: zero of the height the content needs, so closed, the panel has no height.
+     [open] below sets it to 1fr, the full height, and the transition slides between the two. */
+  grid-template-rows: 0fr;
+  /* The bar and the open description together are at most as tall as the window. A longer
+     description scrolls inside .banner__description-inner; the 1fr row shrinks to fit. */
+  max-height: calc(100dvh - var(--bar-height));
+  background: #fff;
+  box-shadow: 0 4px 8px rgb(0 0 0 / 0.15);
+  transition: grid-template-rows 0.25s;
+}
+
+/* The row's only item. A grid item is normally at least as tall as its content, which would keep
+   the row open at 0fr; min-height: 0 lets it shrink. The <p> can't be the item itself, because a
+   grid item's margins still take room in a 0fr row. */
+.banner__description-inner {
+  min-height: 0;
+  /* Cuts off the paragraph while the row is shorter than it: while sliding, and when the
+     description is longer than the window allows, in which case it scrolls. */
+  overflow-y: auto;
+  /* Scrolling to the end of the description doesn't carry on to scroll the page. */
+  overscroll-behavior: contain;
+}
+
+.banner__description p {
+  max-width: 60ch;
+  margin: 1rem auto 1.5rem;
+  padding: 0 2rem;
+  line-height: 1.5;
+}
+
+/* Open (see Banner.tsx for when): the description slides down and the tick turns to point up. */
+.banner__details[open] .banner__description {
+  grid-template-rows: 1fr;
+}
+
+/* While closed, the description isn't drawn at all, so there is no 0fr to animate from when it
+   opens. @starting-style gives the value to start from. */
+@starting-style {
+  .banner__details[open] .banner__description {
+    grid-template-rows: 0fr;
+  }
+}
+
+.banner__details[open] .banner__tick {
+  transform: rotate(225deg);
+}

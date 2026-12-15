@@ -1,7 +1,12 @@
 .stage {
-  /* Exactly one window tall: the photo area shrinks to make room for the navigation bar. */
-  height: 100vh;
-  height: 100dvh;
+  /* Fills the space the page leaves it (below the banner); the photo area shrinks to make room
+     for the navigation bar. No min-height: 0, unlike .stage__viewer: as a flex item, the stage
+     then never gets shorter than its content, which is the thumbnail strip and the padding (the
+     photo area counts as only its min-height, see .stage__viewer). In a window too short for
+     that, the page scrolls instead of cutting off the thumbnails. */
+  flex: 1;
+  /* Size of the square thumbnail frames in PairNav, which also sets the photos' smallest size. */
+  --thumb-size: 80px;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -15,10 +20,14 @@
   outline: none;
 }
 
-/* Takes all the height the navigation bar leaves over. ImageCompare sizes itself to fit inside it. */
+/* Takes all the height the navigation bar leaves over. ImageCompare sizes itself to fit inside it.
+   Never shorter than a thumbnail frame, so the photos are never smaller than their thumbnails:
+   both are scaled to fit the same height. */
 .stage__viewer {
   flex: 1;
-  min-height: 0;
+  /* Also replaces the min-height: 0 a flex item needs to shrink below its content. Its content,
+     ImageCompare, counts as 0 anyway, because of container-type: size. */
+  min-height: var(--thumb-size);
   container-type: size;
   display: grid;
   place-items: center;
