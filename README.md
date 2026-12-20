@@ -1,32 +1,96 @@
-# React + TypeScript + Vite
+# UVIVF photo comparison
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Compares photos under natural light with the same subjects under ultraviolet light, which makes
+many materials glow with visible colours of their own (ultraviolet-induced visible fluorescence,
+UVIVF). Move the pointer over a photo to slide the divider between the two; pick a pair from the
+thumbnail strip, or with the left and right arrow keys.
 
-Currently, two official plugins are available:
+Live at **https://drifter-roy.github.io/uv_compare/**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Built with React, TypeScript and Vite. The site is static: the build is plain HTML, CSS, JS and
+images, which any static file server can host.
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Requires Node 26 or later (the check scripts are TypeScript, which Node 26 runs directly).
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install   # also installs the pre-commit hook (Husky)
+npm run dev   # dev server at http://localhost:5173
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+| Command                | What it does                                                   |
+| ---------------------- | -------------------------------------------------------------- |
+| `npm run dev`          | Starts the dev server, which reloads on every change           |
+| `npm run build`        | Type-checks, then builds the site into `dist/`                 |
+| `npm run preview`      | Serves `dist/` locally, to test the build                      |
+| `npm run pairs:check`  | Checks that the pairs and the images in `public/images/` match |
+| `npm run format`       | Formats all files with Prettier                                |
+| `npm run format:check` | Lists files that aren't formatted, without changing them       |
+| `npm run lint`         | Lints with Oxlint                                              |
+
+## Adding a pair of photos
+
+1. Put both photos in `public/images/`.
+2. Make a thumbnail of the natural-light photo, 160 px on its longest side:
+   ```sh
+   sips -Z 160 -s format jpeg -s formatOptions 80 public/images/NAME.jpg --out public/images/thumbnails/NAME.jpg
+   ```
+   (`sips` comes with macOS. Without a thumbnail, the strip shows the full photo, which works but
+   downloads much more.)
+3. Add an entry to `PAIRS` in `src/pairs.ts`:
+   ```ts
+   { natural: 'NAME.jpg', uv: 'NAME_UV.jpg', thumbnail: 'NAME.jpg' },
+   ```
+   An optional `description`, such as `'Fluorite on quartz'`, is read out by screen readers.
+4. Run `npm run pairs:check`.
+
+File names must match exactly, including upper and lower case: GitHub Pages treats `A.JPG` and
+`a.jpg` as different files, even where macOS doesn't.
+
+## Checks
+
+Every image in `public/images/` and `public/images/thumbnails/` must be used by exactly one pair,
+and every file a pair names must exist. `npm run pairs:check` runs the two scripts that check this,
+`scripts/check-pairs.ts` and `scripts/check-thumbnails.ts`.
+
+The pre-commit hook (`.husky/pre-commit`) runs on every `git commit`, and checks what the commit
+will contain, not the files on disk:
+
+- formatting of the staged files, showing what Prettier would change as a diff;
+- the pairs and images, with `--staged`, so unstaged edits (such as pairs commented out while
+  debugging) don't affect it.
+
+The build doesn't run the checks, so it works with pairs commented out.
+
+## Publishing
+
+Every push to `main` publishes the site to GitHub Pages, with the workflow in
+`.github/workflows/deploy.yml`. It runs the format check and `npm run pairs:check` first, and stops
+without publishing if either fails, which also catches commits made with `git commit --no-verify`.
+Progress is shown in the repository's **Actions** tab, which also has a "Run workflow" button to
+publish again without a new commit.
+
+One-time setup: in the repository, **Settings → Pages → Build and deployment → Source: GitHub
+Actions**.
+
+The build uses relative URLs (`base: './'` in `vite.config.ts`), so it works in any folder, such as
+`/uv_compare/` on GitHub Pages, without naming it anywhere.
+
+## Project layout
+
+```
+src/
+  main.tsx          The page: renders the banner and the app, and focuses the app
+  Banner.tsx        The title bar, with a description that opens on hover or click
+  App.tsx           The app: the photo comparison and the thumbnail strip
+  ImageCompare.tsx  The two photos with the divider
+  PairNav.tsx       The thumbnail strip, its arrow buttons, and the arrow keys
+  pairs.ts          The list of pairs (definitions only: the check scripts import it)
+  imageUrls.ts      URLs of the photos and thumbnails
+public/
+  images/           The photos
+  images/thumbnails/
+  favicons/
+scripts/            The checks, and the formatting diff for the pre-commit hook
+```
