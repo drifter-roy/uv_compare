@@ -94,3 +94,23 @@ public/
   favicons/
 scripts/            The checks, and the formatting diff for the pre-commit hook
 ```
+
+## License
+
+### Code
+
+Copyright (C) 2026 Roy Wang
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU
+General Public License as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version. See [LICENSE](LICENSE) for the full text.
+
+### Photos
+
+Copyright (C) 2026 Roy Wang. All rights reserved.
+
+The GPL does not cover the photos in `public/images/`, including the thumbnails in
+`public/images/thumbnails/`. They may not be copied, modified, redistributed, or used in any other
+way without the prior written consent of the copyright holder. This includes using them, in whole
+or in part, to train, fine-tune, or evaluate machine learning or artificial intelligence models, or
+adding them to datasets for that purpose.
